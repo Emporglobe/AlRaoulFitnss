@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "name": "alex-phd-saas",
+  "workspaces": [
+    "apps/web",
+    "packages/prisma"
+  ],
+  "scripts": {
+    "postinstall": "prisma generate --schema packages/prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "prisma": "^5.4.0"
+  }
+}

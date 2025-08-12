@@ -1,0 +1,93 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Org {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  members   Membership[]
+  clients   Client[]
+}
+
+model User {
+  id        String   @id
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  memberships Membership[]
+}
+
+model Membership {
+  id      String @id @default(cuid())
+  role    String
+  org     Org    @relation(fields: [orgId], references: [id])
+  orgId   String
+  user    User   @relation(fields: [userId], references: [id])
+  userId  String
+
+  @@unique([orgId, userId])
+}
+
+model Client {
+  id        String   @id @default(cuid())
+  org       Org      @relation(fields: [orgId], references: [id])
+  orgId     String
+  first     String
+  last      String
+  age       Int?
+  heightCm  Int?
+  weightKg  Float?
+  strava    StravaAccount?
+  programs  Program[]
+  checkins  CheckIn[]
+  nutritionLogs NutritionLog[]
+  createdAt DateTime @default(now())
+}
+
+model Program {
+  id        String   @id @default(cuid())
+  client    Client   @relation(fields: [clientId], references: [id])
+  clientId  String
+  meta      Json
+  days      Json
+  createdAt DateTime @default(now())
+}
+
+model CheckIn {
+  id        String   @id @default(cuid())
+  client    Client   @relation(fields: [clientId], references: [id])
+  clientId  String
+  rec       Int
+  sore      Int
+  joint     Int
+  sleep     Int
+  nutrition Int
+  stress    Int
+  notes     String?
+  createdAt DateTime @default(now())
+  adjustments Json?
+}
+
+model NutritionLog {
+  id        String   @id @default(cuid())
+  client    Client   @relation(fields: [clientId], references: [id])
+  clientId  String
+  items     Json
+  micros    Json?
+  createdAt DateTime @default(now())
+}
+
+model StravaAccount {
+  client       Client   @relation(fields: [clientId], references: [id])
+  clientId     String   @id
+  athleteId    Int      @unique
+  accessToken  String
+  refreshToken String
+  expiresAt    Int
+}
