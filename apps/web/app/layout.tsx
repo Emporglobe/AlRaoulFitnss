@@ -1,22 +1,37 @@
 import './globals.css';
-import type { Metadata } from 'next';
-import Sidebar from '@/components/Sidebar';
+import Link from 'next/link';
+import { ReactNode } from 'react';
+import { CurrentClientProvider } from '@/components/current-client';
+import ClientChip from '@/components/ClientChip';
 
-export const metadata: Metadata = {
-  title: 'Alex x PhD Coach',
-  description: 'Unified fitness coaching platform'
-};
+export const metadata = { title: 'PhD Coach — Fit & Diet' };
 
-export default function RootLayout({
-  children
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen">
-        <Sidebar />
-        <main className="flex-1 bg-zinc-900 text-zinc-100">{children}</main>
+      <body className="bg-slate-950 text-slate-100">
+        <CurrentClientProvider>
+          <ClientChip />
+          <div className="grid grid-cols-12 min-h-screen">
+            <aside className="col-span-12 md:col-span-3 lg:col-span-2 border-r border-slate-800 p-4">
+              <div className="text-xl font-bold mb-6">PhD Coach — Fit & Diet</div>
+              <nav className="space-y-2 text-slate-300">
+                <Link href="/dashboard" className="block hover:text-white">Dashboard</Link>
+                <Link href="/coach" className="block hover:text-white">Coach</Link>
+                <Link href="/workout" className="block hover:text-white">Workout Builder</Link>
+                <Link href="/diet" className="block hover:text-white">Diet Analysis</Link>
+                <Link href="/programs" className="block hover:text-white">Programs</Link>
+                <Link href="/progress" className="block hover:text-white">Progress</Link>
+                <Link href="/reports" className="block hover:text-white">Reports</Link>
+                <Link href="/strava" className="block hover:text-white">Strava</Link>
+                <Link href="/settings" className="block hover:text-white">Settings</Link>
+                <Link href="/images" className="block hover:text-white">Images (AI)</Link>
+                <Link href="/debug/db" className="block hover:text-white">Debug DB</Link>
+              </nav>
+            </aside>
+            <main className="col-span-12 md:col-span-9 lg:col-span-10 p-6">{children}</main>
+          </div>
+        </CurrentClientProvider>
       </body>
     </html>
   );

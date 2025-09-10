@@ -3,40 +3,41 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-interface NavItem {
-  href: string;
-  label: string;
-}
-
-const nav: NavItem[] = [
+const items = [
   { href: '/dashboard', label: 'Dashboard' },
-  { href: '/workout', label: 'Workout' },
-  { href: '/adjust', label: 'Adjust' },
-  { href: '/diet', label: 'Diet' },
-  { href: '/progress', label: 'Progress' },
-  { href: '/settings', label: 'Settings' },
-  { href: '/strava', label: 'Strava' }
+  { href: '/workout',   label: 'Workout Builder' },
+  { href: '/adjust',    label: 'Adjust/Recovery' },
+  { href: '/diet',      label: 'Diet Analysis' },
+  { href: '/progress',  label: 'Progress' },
+  { href: '/settings',  label: 'Settings' },
+  { href: '/strava',    label: 'Strava' },
 ];
 
 export default function Sidebar() {
-  const path = usePathname();
+  const pathname = usePathname();
   return (
-    <aside className="w-56 bg-zinc-800 border-r border-zinc-700 p-4 flex flex-col">
-      <div className="text-lg font-bold mb-4">Alex x PhD Coach</div>
-      <nav className="flex-1 space-y-1">
-        {nav.map(item => {
-          const active = path === item.href;
+    <aside className="sidebar">
+      <div className="brand">PhD Coach — Demo</div>
+      <nav aria-label="Sidebar">
+        {items.map((it) => {
+          // Grupările de tip (dashboard) nu apar în URL, deci startsWith funcționează
+          const active = pathname?.startsWith(it.href);
           return (
             <Link
-              key={item.href}
-              href={item.href}
-              className={`block rounded px-3 py-2 ${active ? 'bg-zinc-700' : 'hover:bg-zinc-700'}`}
+              key={it.href}
+              href={it.href}
+              className={`nav-btn ${active ? 'active' : ''}`}
             >
-              {item.label}
+              {it.label}
             </Link>
           );
         })}
       </nav>
+      <div style={{ marginTop: 'auto' }}>
+        <button className="nav-btn" onClick={() => alert('Sample client loaded (demo).')}>
+          Load Sample Client
+        </button>
+      </div>
     </aside>
   );
 }

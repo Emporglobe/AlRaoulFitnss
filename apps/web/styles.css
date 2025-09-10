@@ -1,0 +1,82 @@
+/* ======= DARK THEME (dashboard demo) ======= */
+:root{
+  --page:#0b1220;        /* background general */
+  --panel:#0f172a;       /* card/panel */
+  --panel-b:#1f2a44;     /* border panel */
+  --text:#e5e7eb;        /* text principal */
+  --text-d:#94a3b8;      /* text secondary */
+  --muted:#cbd5e1;
+
+  --blue:#2563eb;        /* butoane / highlight */
+  --blue-2:#3b82f6;
+
+  --sb:#0b1328;          /* sidebar bg */
+}
+
+html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--page);color:var(--text);}
+main{ background:transparent; color:var(--text); }
+main > div:first-child{
+  max-width:1240px; margin:0 auto; padding:24px;
+}
+
+/* Headings */
+h1{ font-size:1.9rem; font-weight:800; color:#cfe1ff; margin:8px 0 16px; }
+h2{ font-size:1.25rem; font-weight:700; color:var(--text); }
+
+/* Cards */
+.card{
+  background:var(--panel);
+  border:1px solid var(--panel-b);
+  border-radius:14px;
+  padding:18px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+pre, code, .result, .panel, .box{
+  background:var(--panel);
+  border:1px solid var(--panel-b);
+  border-radius:14px;
+  color:var(--muted);
+  padding:14px;
+}
+
+/* Forms */
+input, select, textarea{
+  background:#0e1629 !important;
+  color:var(--text) !important;
+  border:1px solid var(--panel-b) !important;
+  border-radius:10px; padding:10px 12px;
+}
+input::placeholder, textarea::placeholder{ color:#7b8aa5; }
+
+/* Buttons */
+button, .btn-primary{
+  background:var(--blue);
+  color:#fff !important;
+  border:none; border-radius:10px;
+  padding:10px 16px; font-weight:700; cursor:pointer;
+}
+button:hover, .btn-primary:hover{ background:var(--blue-2); }
+
+/* Sidebar */
+.sidebar{
+  width:260px; min-height:100vh;
+  background:var(--sb);
+  color:var(--text);
+  border-right:1px solid rgba(148,163,184,.15);
+  padding:16px;
+}
+.sidebar .brand{
+  color:#dbeafe; font-weight:800; letter-spacing:.2px; margin-bottom:12px;
+}
+
+/* Nav items */
+.nav-btn{
+  width:100%; display:block; text-align:left;
+  color:#cdd5e1; background:transparent; border:1px solid transparent;
+  padding:12px 14px; margin-bottom:10px; border-radius:12px; transition:.2s;
+}
+.nav-btn:hover{ background:rgba(37,99,235,.14); color:#ffffff; }
+.nav-btn.active{ background:var(--blue); color:#ffffff; border-color:transparent; font-weight:800; }
+
+/* Text secundar */
+label, .muted { color: var(--text-d); }
