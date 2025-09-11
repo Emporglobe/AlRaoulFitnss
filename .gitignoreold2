@@ -1,0 +1,22 @@
+# deps & builds
+node_modules
+.next
+dist
+out
+
+# locks (optional)
+pnpm-lock.yaml
+package-lock.json
+
+# logs
+*.log
+
+# env (never commit secrets)
+.env
+.env.*
+apps/web/.env
+apps/web/.env.*
+!apps/web/.env.example
+
+# misc
+.DS_Store
